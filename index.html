@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shine and Smile Cleaning 1 Ltd — domestic and commercial cleaning services in Coventry and Warwickshire.">
+  <title>Shine and Smile Cleaning 1 Ltd | Cleaning Services</title>
+  <style>
+    :root {
+      --navy: #142d4e;
+      --blue: #245b91;
+      --sky: #eaf3fb;
+      --ink: #1d2937;
+      --muted: #667487;
+      --line: #e4eaf0;
+      --white: #fff;
+      --gold: #f2bd59;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(20,45,78,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--navy); color: #eaf3fb; font-size: .84rem; }
+    .topbar-inner { display:flex; justify-content:space-between; gap:18px; padding:9px 0; }
+    .topbar a { color:#fff; }
+    header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .nav { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:220px; }
+    .brand-mark { width:44px; height:44px; display:grid; place-items:center; background:var(--navy); color:#fff; border-radius:14px; font-size:1.35rem; }
+    .brand-name { font-weight:850; color:var(--navy); line-height:1.08; letter-spacing:-.03em; font-size:1.03rem; }
+    .brand-name small { display:block; margin-top:5px; font-size:.63rem; letter-spacing:.19em; color:var(--blue); font-weight:750; }
+    .nav-links { display:flex; align-items:center; gap:27px; font-size:.91rem; font-weight:650; color:#405168; }
+    .nav-links a:hover { color:var(--blue); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; padding:13px 21px; background:var(--blue); color:#fff; font-weight:750; cursor:pointer; transition:.2s; box-shadow:0 8px 20px rgba(36,91,145,.18); }
+    .btn:hover { background:var(--navy); transform:translateY(-1px); }
+    .btn-outline { background:transparent; border:1px solid #cbd8e5; color:var(--navy); box-shadow:none; }
+    .btn-outline:hover { color:#fff; }
+    .menu-toggle { display:none; background:none; border:0; color:var(--navy); font-size:1.6rem; cursor:pointer; }
+    .hero { background:linear-gradient(110deg,#f2f7fc 0%,#f8fbfe 55%,#e7f0f8 100%); overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:55px; padding:76px 0 82px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--blue); font-size:.78rem; text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+    .eyebrow:before { content:""; width:25px; height:2px; background:var(--gold); }
+    h1 { color:var(--navy); font-size:clamp(2.7rem,5vw,4.55rem); letter-spacing:-.055em; line-height:1.04; margin:18px 0; max-width:650px; }
+    h1 span { color:var(--blue); }
+    .hero-copy { max-width:540px; color:#5b6b7e; font-size:1.1rem; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-note { display:flex; gap:10px; align-items:center; margin-top:27px; color:#627187; font-size:.87rem; }
+    .check { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#dcefe8; color:#247454; font-weight:900; }
+    .hero-photo { position:relative; }
+    .hero-photo img { display:block; width:100%; height:480px; object-fit:cover; border-radius:30px 30px 100px 30px; box-shadow:var(--shadow); }
+    .photo-label { position:absolute; left:-25px; bottom:28px; background:#fff; padding:17px 21px; border-radius:15px; box-shadow:var(--shadow); color:var(--navy); font-weight:800; }
+    .photo-label small { display:block; color:var(--muted); font-weight:500; font-size:.78rem; }
+    .section { padding:86px 0; }
+    .section-soft { background:#f7f9fc; }
+    .section-head { max-width:650px; margin:0 auto 42px; text-align:center; }
+    .section-head h2 { color:var(--navy); font-size:clamp(2rem,3.4vw,2.8rem); letter-spacing:-.04em; line-height:1.12; margin:12px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .service-group + .service-group { margin-top:46px; }
+    .service-group-head { display:flex; align-items:center; gap:12px; margin:0 0 22px; color:var(--navy); font-size:1.35rem; letter-spacing:-.02em; }
+    .service-group-head small { color:var(--muted); font-size:.9rem; font-weight:500; letter-spacing:0; }
+    .service-card {background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:.22s; }
+    .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .service-card img { width:100%; height:190px; object-fit:cover; display:block; }
+    .service-content { padding:22px; }
+    .service-content h3 { color:var(--navy); margin:0 0 8px; font-size:1.16rem; }
+    .service-content p { margin:0; color:var(--muted); font-size:.93rem; }
+    .service-icon { display:grid; place-items:center; width:39px; height:39px; margin-top:-42px; margin-bottom:14px; position:relative; background:#fff; border-radius:12px; box-shadow:0 5px 18px #142d4e20; font-size:1.2rem; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-image img { width:100%; height:430px; object-fit:cover; border-radius:28px; }
+    .about-copy h2 { color:var(--navy); font-size:clamp(2rem,3.4vw,2.8rem); letter-spacing:-.04em; line-height:1.12; margin:13px 0 18px; }
+    .about-copy p { color:var(--muted); }
+    .feature-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:25px 0 28px; }
+    .feature { display:flex; align-items:center; gap:10px; color:#34465d; font-weight:650; font-size:.91rem; }
+    .feature b { color:#247454; font-size:1.05rem; }
+    .area-band { background:var(--navy); color:#fff; padding:54px 0; }
+    .area-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .area-inner h2 { margin:0 0 7px; font-size:2rem; letter-spacing:-.035em; }
+    .area-inner p { margin:0; color:#c7d6e5; }
+    .area-tag { padding:12px 18px; border:1px solid #58718c; border-radius:999px; white-space:nowrap; color:#fff; font-weight:700; }
+    .reviews-summary { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:14px; color:var(--navy); font-weight:700; }
+    .stars { color:var(--gold); letter-spacing:2px; font-size:1.05rem; }
+    .review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .review-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px; box-shadow:0 6px 24px rgba(20,45,78,.05); display:flex; flex-direction:column; }
+    .review-card .stars { margin-bottom:12px; }
+    .review-card blockquote { margin:0 0 22px; color:#405168; font-size:.97rem; line-height:1.65; flex:1; }
+    .review-author { display:flex; align-items:center; gap:12px; }
+    .review-avatar { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--sky); color:var(--blue); font-weight:800; }
+    .review-author strong { display:block; color:var(--navy); font-size:.95rem; }
+    .review-author small { color:var(--muted); font-size:.8rem; }
+    .contact-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:55px; align-items:start; }
+    .contact-copy h2 { color:var(--navy); font-size:2.55rem; letter-spacing:-.045em; line-height:1.1; margin:12px 0 16px; }
+    .contact-copy p { color:var(--muted); }
+    .contact-detail { display:flex; gap:13px; align-items:center; margin-top:23px; color:#405168; }
+    .contact-detail .bubble { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:var(--sky); }
+    .contact-detail small { display:block; color:var(--muted); }
+    form { background:#fff; border:1px solid var(--line); padding:30px; border-radius:22px; box-shadow:var(--shadow); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    label { display:block; color:#405168; font-size:.85rem; font-weight:700; margin-bottom:7px; }
+    input, select, textarea { width:100%; padding:13px 14px; border:1px solid #dbe3eb; border-radius:10px; outline:none; color:var(--ink); background:#fff; }
+    input:focus, select:focus, textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px #245b9118; }
+    .field { margin-bottom:16px; }
+    textarea { min-height:115px; resize:vertical; }
+    .form-note { color:var(--muted); font-size:.78rem; margin:12px 0 0; }
+    .form-status { display:none; margin-top:14px; padding:12px 14px; background:#edf7f1; color:#236443; border-radius:10px; font-size:.9rem; }
+    footer { background:#0e223c; color:#fff; padding:35px 0; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    footer .brand-name { color:#fff; }
+    footer .brand-name small { color:#b8cce0; }
+    footer p { color:#bdcbd9; font-size:.85rem; margin:0; }
+    .footer-links { display:flex; gap:20px; color:#dce7f1; font-size:.86rem; }
+    .prototype-note { background:#fff8e9; border-top:1px solid #f3dfb6; color:#76551b; text-align:center; padding:9px 15px; font-size:.78rem; }
+    @media (max-width:850px) {
+      .nav-links { display:none; position:absolute; top:81px; left:0; right:0; padding:20px; background:#fff; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; }
+      .nav-links.open { display:flex; }
+      .menu-toggle { display:block; }
+      .nav > .btn { display:none; }
+      .hero-grid { grid-template-columns:1fr; gap:35px; padding:55px 0; }
+      .hero-photo img { height:390px; }
+      .photo-label { left:12px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      .review-grid { grid-template-columns:repeat(2,1fr); }
+      .about-grid, .contact-grid { grid-template-columns:1fr; gap:35px; }
+      .about-image img { height:350px; }
+      .area-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 30px,1160px); }
+      .topbar-inner { justify-content:center; text-align:center; }
+      .topbar-inner span:last-child { display:none; }
+      .brand { min-width:0; }
+      .hero-grid { padding:43px 0 55px; }
+      h1 { font-size:2.8rem; }
+      .hero-copy { font-size:1rem; }
+      .hero-photo img { height:310px; border-radius:22px 22px 65px 22px; }
+      .section { padding:65px 0; }
+      .service-grid, .review-grid { grid-template-columns:1fr; }
+      .service-card img { height:210px; }
+      .feature-list, .form-grid { grid-template-columns:1fr; }
+      form { padding:21px; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+      .footer-links { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Domestic &amp; commercial cleaning across Coventry &amp; Warwickshire</span>
+      <span>Enquiries: <a href="#contact">Request a quote</a></span>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Shine and Smile Cleaning 1 home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">SHINE &amp; SMILE<small>CLEANING 1 LTD</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a><a href="#reviews">Reviews</a><a href="#areas">Areas We Cover</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Get a Free Quote</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">A fresh start begins at home</span>
+          <h1>A cleaner space.<br><span>A brighter day.</span></h1>
+          <p class="hero-copy">Reliable domestic and commercial cleaning across Coventry and Warwickshire. From regular home cleaning and deep cleans to office and business premises, tell us what you need and request a quote.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Request a Quote&nbsp; →</a><a class="btn btn-outline" href="#services">Explore Services</a></div>
+          <div class="hero-note"><span class="check">✓</span> Home cleaning · Commercial cleaning · Deep cleaning · Move-in / Move-out</div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=85" alt="Bright, tidy modern home interior" onerror="this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85'">
+          <div class="photo-label">A little more shine, every day<small>Cleaning services in your local area</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">What we can help with</span><h2>Cleaning services to suit your space</h2><p>Whether it is your home or your business, choose the support you need. We can discuss the details and prepare a quote around your requirements.</p></div>
+        <div class="service-group">
+        <h3 class="service-group-head">Domestic cleaning <small>For homes and households</small></h3>
+        <div class="service-grid">
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Clean and bright kitchen"><div class="service-content"><div class="service-icon">⌂</div><h3>Kitchen Cleaning</h3><p>Cleaning support for kitchen surfaces, cupboards and everyday areas.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Clean modern bathroom"><div class="service-content"><div class="service-icon">✧</div><h3>Bathroom Cleaning</h3><p>Careful cleaning for bathroom surfaces, fixtures and fittings.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Bright living room"><div class="service-content"><div class="service-icon">⌂</div><h3>Living Areas &amp; Bedrooms</h3><p>Help keeping living spaces and bedrooms fresh, tidy and welcoming.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Cleaning supplies and equipment"><div class="service-content"><div class="service-icon">✦</div><h3>Deep &amp; Spring Cleaning</h3><p>A more detailed clean for the areas that need extra attention.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Fresh empty home interior"><div class="service-content"><div class="service-icon">↗</div><h3>Move-in / Move-out Cleaning</h3><p>Cleaning support when you are preparing to move into or leave a property.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=800&q=80" alt="Fresh folded laundry"><div class="service-content"><div class="service-icon">◇</div><h3>Laundry Services</h3><p>Ask about laundry support as part of your cleaning requirements.</p></div></article>
+        </div>
+        </div>
+        <div class="service-group">
+        <h3 class="service-group-head">Commercial cleaning <small>For offices and business premises</small></h3>
+        <div class="service-grid">
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Clean modern office workspace"><div class="service-content"><div class="service-icon">▦</div><h3>Office Cleaning</h3><p>Regular cleaning for workspaces, desks, kitchens and shared areas.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80" alt="Bright commercial reception area"><div class="service-content"><div class="service-icon">▤</div><h3>Commercial Premises</h3><p>Cleaning support for shops, reception areas, warehouses and other business premises.</p></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Freshly cleaned commercial interior"><div class="service-content"><div class="service-icon">✦</div><h3>Commercial Deep Cleaning</h3><p>One-off or periodic deep cleans for business sites that need extra attention.</p></div></article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="about">
+      <div class="container about-grid">
+        <div class="about-image"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85" alt="Cleaning professional preparing a home for cleaning"></div>
+        <div class="about-copy"><span class="eyebrow">A little about us</span><h2>Making everyday spaces feel better</h2><p>Shine and Smile Cleaning 1 Ltd provides cleaning services for customers in Coventry and Warwickshire. Whether you need help with regular home cleaning, a deep clean, a move-related clean or cleaning for your business premises, we would be pleased to hear what you have in mind.</p><p>Every property and every request is different. Get in touch to discuss the areas you would like cleaned and the service you are looking for.</p><div class="feature-list"><div class="feature"><b>✓</b> Cleaning tailored to your needs</div><div class="feature"><b>✓</b> Domestic and commercial services</div><div class="feature"><b>✓</b> Local service area</div><div class="feature"><b>✓</b> Quote requests welcome</div></div><a class="btn" href="#contact">Talk to our team</a></div>
+      </div>
+    </section>
+
+    <section class="area-band" id="areas"><div class="container area-inner"><div><h2>Local cleaning across Coventry &amp; Warwickshire</h2><p>Contact us to confirm whether we cover your area and discuss your cleaning needs.</p></div><span class="area-tag">📍 Coventry · Warwickshire</span></div></section>
+
+    <!-- PLACEHOLDER TESTIMONIALS: replace with real, approved client reviews before launch. -->
+    <section class="section section-soft" id="reviews">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Client feedback</span><h2>What our customers say</h2><p>Feedback from homeowners and business clients we have looked after.</p>
+          <div class="reviews-summary"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span>5.0 from our customers</span></div>
+        </div>
+        <div class="review-grid">
+          <figure class="review-card" style="margin:0">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Booked a deep clean before we moved in and the place looked brilliant. Everything was spotless, including the bathroom and kitchen. Friendly and easy to deal with.”</blockquote>
+            <figcaption class="review-author"><span class="review-avatar">S</span><div><strong>Sarah M.</strong><small>Domestic · Move-in clean</small></div></figcaption>
+          </figure>
+          <figure class="review-card" style="margin:0">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“We use Shine and Smile for our office every week. The team is reliable, works around our opening hours and always leaves the shared areas looking fresh.”</blockquote>
+            <figcaption class="review-author"><span class="review-avatar">D</span><div><strong>David R.</strong><small>Commercial · Office cleaning</small></div></figcaption>
+          </figure>
+          <figure class="review-card" style="margin:0">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Really helpful from the first enquiry to the final clean. They took the time to understand exactly what we needed, and our home has never felt so fresh.”</blockquote>
+            <figcaption class="review-author"><span class="review-avatar">P</span><div><strong>Priya K.</strong><small>Domestic · Regular cleaning</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy"><span class="eyebrow">Let's talk</span><h2>Ready for a little more shine?</h2><p>Tell us about your home or business property and the cleaning support you need. Send an enquiry and the team can follow up with you.</p>
+          <div class="contact-detail"><span class="bubble">✉</span><div><small>Email</small><strong>Client to provide email address</strong></div></div>
+          <div class="contact-detail"><span class="bubble">☎</span><div><small>Telephone</small><strong>Client to provide phone number</strong></div></div>
+          <div class="contact-detail"><span class="bubble">⌖</span><div><small>Service area</small><strong>Coventry &amp; Warwickshire</strong></div></div>
+        </div>
+        <form id="quoteForm">
+          <h3 style="margin:0 0 20px;color:var(--navy);font-size:1.35rem">Request a cleaning quote</h3>
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your phone number"></div>
+            <div class="field"><label for="service">Service required</label><select id="service" name="service" required><option value="">Select a service</option><optgroup label="Domestic"><option>Regular home cleaning</option><option>Deep / spring cleaning</option><option>Move-in / move-out cleaning</option><option>Kitchen / bathroom cleaning</option><option>Laundry services</option></optgroup><optgroup label="Commercial"><option>Office cleaning</option><option>Commercial premises cleaning</option><option>Commercial deep cleaning</option></optgroup><option>Other</option></select></div>
+          </div>
+          <div class="field"><label for="message">Tell us a little about what you need</label><textarea id="message" name="message" placeholder="Home or business, property type, location and any areas you would like cleaned..."></textarea></div>
+          <button class="btn" type="submit">Send Enquiry&nbsp; →</button>
+          <p class="form-note">Prototype only: this form is not connected to an email inbox or booking system yet.</p>
+          <div class="form-status" id="formStatus" role="status">Thanks — this is a demonstration form. No enquiry has been sent.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span class="brand-name">SHINE &amp; SMILE<small>CLEANING 1 LTD</small></span></a>
+    <p>© <span id="year"></span> Shine and Smile Cleaning 1 Ltd. All rights reserved.</p>
+    <div class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  </div></footer>
+  <div class="prototype-note">DESIGN PROTOTYPE — contact details, testimonials (placeholders), company claims, service wording and form integration require client approval before launch.</div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('quoteForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('formStatus').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
